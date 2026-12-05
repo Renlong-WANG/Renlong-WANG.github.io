@@ -89,7 +89,8 @@ function buildLocaleBootstrapScript(config: ReturnType<typeof getRuntimeI18nConf
 }
 
 function buildLocalizedConfigMaps(
-  locales: string[]
+  locales: string[],
+  buildTime: Date,
 ): {
   navigationByLocale: Record<string, SiteConfig['navigation']>;
   siteTitleByLocale: Record<string, string>;
@@ -103,7 +104,9 @@ function buildLocalizedConfigMaps(
     const localizedConfig = getConfig(locale);
     navigationByLocale[locale] = localizedConfig.navigation;
     siteTitleByLocale[locale] = localizedConfig.site.title;
-    lastUpdatedByLocale[locale] = localizedConfig.site.last_updated;
+    lastUpdatedByLocale[locale] = new Intl.DateTimeFormat(locale, {
+      year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/Chicago',
+    }).format(buildTime);
   }
 
   return {
@@ -121,12 +124,14 @@ export default function RootLayout({
   const config = getConfig();
   const runtimeI18n = getRuntimeI18nConfig(config.i18n);
   const targetLocales = runtimeI18n.enabled ? runtimeI18n.locales : [runtimeI18n.defaultLocale];
+  // Static export freezes this timestamp into the page on each build.
+  const buildTime = new Date();
 
   const {
     navigationByLocale,
     siteTitleByLocale,
     lastUpdatedByLocale,
-  } = buildLocalizedConfigMaps(targetLocales);
+  } = buildLocalizedConfigMaps(targetLocales, buildTime);
 
   return (
     <html lang={runtimeI18n.defaultLocale} className="scroll-smooth" suppressHydrationWarning>
@@ -182,7 +187,8 @@ export default function RootLayout({
               {children}
             </main>
             <Footer
-              lastUpdated={config.site.last_updated}
+              lastUpdated={lastUpdatedByLocale[runtimeI18n.defaultLocale] || ''}
+              updatedAt={buildTime.toISOString()}
               lastUpdatedByLocale={lastUpdatedByLocale}
               defaultLocale={runtimeI18n.defaultLocale}
             />

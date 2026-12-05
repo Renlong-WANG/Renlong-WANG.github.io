@@ -26,31 +26,32 @@ export default function ResearchStats({ stats, scholarUrl }: ResearchStatsProps)
 
   return (
     <div>
-    <dl
-      aria-label={messages.label}
-      className="grid grid-cols-2 gap-x-6 gap-y-7 border-y border-neutral-200 dark:border-neutral-800 py-6 sm:grid-cols-4"
-    >
-      {metrics.map((metric) => (
-        <div key={metric.label} className="flex min-w-0 flex-col gap-3" title={metric.note}>
-          <dt className="order-last text-sm leading-relaxed text-neutral-600">
-            {metric.label}
-          </dt>
-          <dd className="font-serif text-4xl leading-none tracking-tight text-primary tabular-nums sm:text-5xl">
-            {metric.href ? (
-              <a
-                href={metric.href}
-                target={metric.external ? '_blank' : undefined}
-                rel={metric.external ? 'noopener noreferrer' : undefined}
-                aria-label={`${metric.value ?? '—'} ${metric.label}`}
-                className="inline-block rounded-sm transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-              >
-                {metric.value?.toLocaleString('en-US') ?? '—'}
-              </a>
-            ) : metric.value?.toLocaleString('en-US') ?? '—'}
-          </dd>
-        </div>
-      ))}
-    </dl>
+      <dl aria-label={messages.label} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {metrics.map((metric) => (
+          <div
+            key={metric.label}
+            title={metric.note}
+            className="group relative flex min-w-0 flex-col gap-3 rounded-xl border border-neutral-200 bg-neutral-50/60 p-4 shadow-sm transition-colors hover:border-accent/50 dark:bg-neutral-100/40 dark:shadow-none"
+          >
+            <dt className="order-last min-h-10 text-[13px] font-medium leading-5 text-neutral-600">
+              {metric.label}
+            </dt>
+            <dd className="font-serif text-[2rem] leading-none tracking-tight text-primary tabular-nums">
+              {metric.href ? (
+                <a
+                  href={metric.href}
+                  target={metric.external ? '_blank' : undefined}
+                  rel={metric.external ? 'noopener noreferrer' : undefined}
+                  aria-label={`${metric.value ?? '—'} ${metric.label}`}
+                  className="inline-block transition-colors after:absolute after:inset-0 after:rounded-xl group-hover:text-accent focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
+                >
+                  {metric.value?.toLocaleString('en-US') ?? '—'}
+                </a>
+              ) : metric.value?.toLocaleString('en-US') ?? '—'}
+            </dd>
+          </div>
+        ))}
+      </dl>
       <ScholarSyncStatus updatedAt={syncedAt} className="mt-3" />
     </div>
   );
