@@ -12,10 +12,14 @@ avatar = "/RLWANG.png"
 
 [social]
 email = "rw106@rice.edu"
-google_scholar = "https://scholar.google.com/citations?user=ihawEsoAAAAJ&hl=en"
+google_scholar = "https://scholar.google.com/citations?user=HwDGjnMAAAAJ&hl=en"
 orcid = "https://orcid.org/0000-0002-6144-6028"
 github = "https://github.com/Renlong-WANG"
 linkedin = "https://www.linkedin.com/in/renlong-wang-0b41aa379"
+
+[research_stats]
+# Fallback when Google Scholar cannot be reached during the site build.
+google_scholar_citations = 133
 
 [features]
 enable_likes = false

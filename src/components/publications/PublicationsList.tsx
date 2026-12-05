@@ -17,6 +17,10 @@ import { cn } from '@/lib/utils';
 import { useMessages } from '@/lib/i18n/useMessages';
 import { getPublicationAnchor } from '@/lib/slugs';
 import FormattedBibTeXText from './FormattedBibTeXText';
+import PublicationVenue from './PublicationVenue';
+import ScholarSyncStatus from './ScholarSyncStatus';
+import { useScholarSnapshot } from '@/lib/useScholarSnapshot';
+import { applyScholarMetrics } from '@/lib/scholarMetrics';
 
 interface PublicationsListProps {
     config: PublicationPageConfig;
@@ -24,32 +28,13 @@ interface PublicationsListProps {
     embedded?: boolean;
 }
 
-
-function formatVenueWithMetrics(pub: Publication) {
-    const venue = pub.journal || pub.conference;
-    if (!venue) return '';
-
-    const metrics: string[] = [];
-    const journalIndex = pub.index?.trim();
-    const quartile = pub.quartile?.trim();
-
-    if (journalIndex && quartile) {
-        metrics.push(`${journalIndex} JCR-${quartile}`);
-    } else if (quartile) {
-        metrics.push(`JCR-${quartile}`);
-    } else if (journalIndex) {
-        metrics.push(journalIndex);
-    }
-
-    if (pub.impactFactor !== undefined && Number.isFinite(pub.impactFactor)) {
-        metrics.push(`IF: ${pub.impactFactor}`);
-    }
-
-    return metrics.length > 0 ? `${venue} (${metrics.join(', ')})` : venue;
-}
-
-export default function PublicationsList({ config, publications, embedded = false }: PublicationsListProps) {
+export default function PublicationsList({ config, publications: initialPublications, embedded = false }: PublicationsListProps) {
     const messages = useMessages();
+    const snapshot = useScholarSnapshot();
+    const initialSyncedAt = initialPublications.find((pub) => pub.googleScholarUpdatedAt)?.googleScholarUpdatedAt;
+    const useSnapshot = snapshot && (!initialSyncedAt || Date.parse(snapshot.updatedAt) >= Date.parse(initialSyncedAt));
+    const publications = useMemo(() => applyScholarMetrics(initialPublications, useSnapshot ? snapshot : null), [initialPublications, snapshot, useSnapshot]);
+    const syncedAt = useSnapshot ? snapshot.updatedAt : initialSyncedAt;
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedYear, setSelectedYear] = useState<number | 'all'>('all');
     const [selectedType, setSelectedType] = useState<string | 'all'>('all');
@@ -101,6 +86,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                         {config.description}
                     </p>
                 )}
+                <ScholarSyncStatus updatedAt={syncedAt} className="mt-3" />
             </div>
 
             {/* Search and Filter Controls */}
@@ -243,7 +229,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                         </div>
                                     </div>
                                 )}
-                                <div className="flex-grow">
+                                <div className="min-w-0 flex-grow">
                                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-2">
                                         <h3 className={`${embedded ? "text-lg" : "text-xl"} font-semibold text-primary leading-tight`}>
                                             <FormattedBibTeXText nodes={pub.titleNodes} fallback={pub.title} />
@@ -270,11 +256,13 @@ export default function PublicationsList({ config, publications, embedded = fals
                                             </span>
                                         ))}
                                     </p>
-                                    {(pub.journal || pub.conference) && (
-                                        <p className={`${embedded ? "text-sm" : "text-base"} font-medium text-neutral-800 dark:text-neutral-600 mb-3`}>
-                                            {formatVenueWithMetrics(pub)}
-                                        </p>
-                                    )}
+                                    <PublicationVenue
+                                        venue={pub.journal || pub.conference}
+                                        index={pub.index}
+                                        quartile={pub.quartile}
+                                        abs={pub.abs}
+                                        className={`${embedded ? "text-sm" : "text-base"} mb-3`}
+                                    />
 
                                     {pub.description && (
                                         <p className="text-sm text-neutral-600 dark:text-neutral-500 mb-3 line-clamp-3">
@@ -310,6 +298,15 @@ export default function PublicationsList({ config, publications, embedded = fals
                                     )}
 
                                     <div className="flex flex-wrap gap-2 mt-auto">
+                                        <a
+                                            href={pub.googleScholarCitationsUrl || `https://scholar.google.com/scholar?q=${encodeURIComponent(`"${pub.title}"`)}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            title={pub.citations === undefined ? messages.publications.notInScholarProfile : messages.publications.citationDetails}
+                                            className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-accent/10 text-accent hover:bg-accent hover:text-white transition-colors"
+                                        >
+                                            {messages.publications.citedBy} {pub.citations?.toLocaleString('en-US') ?? '—'}
+                                        </a>
                                         {pub.doi && (
                                             <a
                                                 href={`https://doi.org/${pub.doi}`}

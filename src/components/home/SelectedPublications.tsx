@@ -5,35 +5,12 @@ import Link from 'next/link';
 import { Publication } from '@/types/publication';
 import { useMessages } from '@/lib/i18n/useMessages';
 import FormattedBibTeXText from '@/components/publications/FormattedBibTeXText';
+import PublicationVenue from '@/components/publications/PublicationVenue';
 
 interface SelectedPublicationsProps {
     publications: Publication[];
     title?: string;
     enableOnePageMode?: boolean;
-}
-
-
-function formatVenueWithMetrics(pub: Publication) {
-    const venue = pub.journal || pub.conference;
-    if (!venue) return '';
-
-    const metrics: string[] = [];
-    const journalIndex = pub.index?.trim();
-    const quartile = pub.quartile?.trim();
-
-    if (journalIndex && quartile) {
-        metrics.push(`${journalIndex} JCR-${quartile}`);
-    } else if (quartile) {
-        metrics.push(`JCR-${quartile}`);
-    } else if (journalIndex) {
-        metrics.push(journalIndex);
-    }
-
-    if (pub.impactFactor !== undefined && Number.isFinite(pub.impactFactor)) {
-        metrics.push(`IF: ${pub.impactFactor}`);
-    }
-
-    return metrics.length > 0 ? `${venue} (${metrics.join(', ')})` : venue;
 }
 
 export default function SelectedPublications({ publications, title, enableOnePageMode = false }: SelectedPublicationsProps) {
@@ -86,11 +63,13 @@ export default function SelectedPublications({ publications, title, enableOnePag
                                 </span>
                             ))}
                         </p>
-                        {(pub.journal || pub.conference) && (
-                            <p className="text-sm font-medium text-neutral-800 dark:text-neutral-600 mb-2">
-                                {formatVenueWithMetrics(pub)}
-                            </p>
-                        )}
+                        <PublicationVenue
+                            venue={pub.journal || pub.conference}
+                            index={pub.index}
+                            quartile={pub.quartile}
+                            abs={pub.abs}
+                            className="text-sm mb-2"
+                        />
                         {pub.presentation && (
                             <p className="text-sm text-neutral-500 dark:text-neutral-500 mb-1 leading-relaxed">
                                 <span className="font-medium text-neutral-700 dark:text-neutral-300">Oral presentation:</span>{' '}

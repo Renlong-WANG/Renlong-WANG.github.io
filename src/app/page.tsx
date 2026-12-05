@@ -6,6 +6,8 @@ import HomePageClient, { type HomePageLocaleData } from '@/components/home/HomeP
 import { Publication } from '@/types/publication';
 import { BasePageConfig, PublicationPageConfig, TextPageConfig, CardPageConfig } from '@/types/page';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
+import { getResearchStats } from '@/lib/researchStats';
+import { getGoogleScholarCitations, getGoogleScholarSnapshot } from '@/lib/googleScholar';
 
 interface SectionConfig {
   id: string;
@@ -81,7 +83,7 @@ function processSections(sections: SectionConfig[], locale?: string): SectionCon
   });
 }
 
-function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
+function loadPageDataForLocale(locale: string | undefined, citations: number | null): HomePageLocaleData {
   const localeConfig = getConfig(locale);
   const enableOnePageMode = localeConfig.features.enable_one_page_mode;
 
@@ -153,23 +155,31 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
     features: localeConfig.features,
     enableOnePageMode,
     researchInterests,
+    researchStats: {
+      ...getResearchStats(parseBibTeX(getBibtexContent('publications.bib', locale), locale), citations),
+      citationsUpdatedAt: getGoogleScholarSnapshot()?.updatedAt,
+    },
     pagesToShow,
   };
 }
 
-export default function Home() {
+export default async function Home() {
   const baseConfig = getConfig();
+  const citations = await getGoogleScholarCitations(
+    baseConfig.social.google_scholar,
+    baseConfig.research_stats?.google_scholar_citations,
+  );
   const runtimeI18n = getRuntimeI18nConfig(baseConfig.i18n);
   const targetLocales = runtimeI18n.enabled ? runtimeI18n.locales : [runtimeI18n.defaultLocale];
 
   const dataByLocale: Record<string, HomePageLocaleData> = {};
 
   for (const locale of targetLocales) {
-    dataByLocale[locale] = loadPageDataForLocale(locale);
+    dataByLocale[locale] = loadPageDataForLocale(locale, citations);
   }
 
   if (!dataByLocale[runtimeI18n.defaultLocale]) {
-    dataByLocale[runtimeI18n.defaultLocale] = loadPageDataForLocale(undefined);
+    dataByLocale[runtimeI18n.defaultLocale] = loadPageDataForLocale(undefined, citations);
   }
 
   return <HomePageClient dataByLocale={dataByLocale} defaultLocale={runtimeI18n.defaultLocale} />;

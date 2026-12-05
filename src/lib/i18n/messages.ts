@@ -31,6 +31,14 @@ export interface LocaleMessages {
     news: string;
     selectedPublications: string;
     viewAll: string;
+    researchStats: {
+      label: string;
+      soleAuthor: string;
+      firstAuthor: string;
+      correspondingAuthor: string;
+      citations: string;
+      excludesSoleAuthor: string;
+    };
   };
   publications: {
     searchPlaceholder: string;
@@ -41,6 +49,12 @@ export interface LocaleMessages {
     abstract: string;
     bibtex: string;
     code: string;
+    citedBy: string;
+    citationSource: string;
+    citationDetails: string;
+    hourlyUpdates: string;
+    lastSynced: string;
+    notInScholarProfile: string;
   };
   footer: {
     lastUpdated: string;
@@ -81,6 +95,14 @@ const en: LocaleMessages = {
     news: 'News',
     selectedPublications: 'Selected Publications',
     viewAll: 'View All',
+    researchStats: {
+      label: 'Research at a glance',
+      soleAuthor: 'Sole-authored papers',
+      firstAuthor: 'First-author papers',
+      correspondingAuthor: 'Corresponding-author papers',
+      citations: 'Google Scholar citations',
+      excludesSoleAuthor: 'Excludes sole-authored papers',
+    },
   },
   publications: {
     searchPlaceholder: 'Search publications...',
@@ -91,6 +113,12 @@ const en: LocaleMessages = {
     abstract: 'Abstract',
     bibtex: 'BibTeX',
     code: 'Code',
+    citedBy: 'Cited by',
+    citationSource: 'Google Scholar citations',
+    citationDetails: 'View citing articles on Google Scholar',
+    hourlyUpdates: 'Updated hourly',
+    lastSynced: 'Last synced',
+    notInScholarProfile: 'Not found in the linked Google Scholar profile',
   },
   footer: {
     lastUpdated: 'Last updated',
@@ -131,6 +159,14 @@ const zh: LocaleMessages = {
     news: '动态',
     selectedPublications: '精选论文',
     viewAll: '查看全部',
+    researchStats: {
+      label: '学术成果统计',
+      soleAuthor: '独作论文',
+      firstAuthor: '一作论文',
+      correspondingAuthor: '通讯作者论文',
+      citations: 'Google Scholar 引用量',
+      excludesSoleAuthor: '不包含独作论文',
+    },
   },
   publications: {
     searchPlaceholder: '搜索论文...',
@@ -141,6 +177,12 @@ const zh: LocaleMessages = {
     abstract: '摘要',
     bibtex: 'BibTeX',
     code: '代码',
+    citedBy: '引用量',
+    citationSource: 'Google Scholar 引用量',
+    citationDetails: '在 Google Scholar 查看引用论文',
+    hourlyUpdates: '每小时自动同步',
+    lastSynced: '最近成功同步',
+    notInScholarProfile: '未在关联的 Google Scholar 主页中找到此论文',
   },
   footer: {
     lastUpdated: '最近更新',

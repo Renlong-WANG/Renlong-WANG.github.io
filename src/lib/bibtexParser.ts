@@ -2,6 +2,9 @@ import { Publication, PublicationType, ResearchArea } from '@/types/publication'
 import { getConfig } from './config';
 import { getRuntimeI18nConfig } from './i18n/config';
 import { parseBibTeXInline } from './bibtexInline';
+import { parseAbsRating, parseJournalQuartile } from './publicationMetrics';
+import { getGoogleScholarSnapshot } from './googleScholar';
+import { applyScholarMetrics } from './scholarMetrics';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const bibtexParse = require('bibtex-parse-js');
@@ -40,7 +43,7 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
   const highlightNames = getHighlightNames(locale);
   const entries = bibtexParse.toJSON(bibtexContent);
 
-  return entries.map((entry: { entryType: string; citationKey: string; entryTags: Record<string, string> }, index: number) => {
+  const publications = entries.map((entry: { entryType: string; citationKey: string; entryTags: Record<string, string> }, index: number) => {
     const tags = entry.entryTags;
 
     // Parse authors
@@ -67,7 +70,10 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
     const presentation = cleanBibTeXString(getTagValue(tags, ['presentation', 'oralpresentation', 'oral_presentation']));
     const award = cleanBibTeXString(getTagValue(tags, ['award', 'awards', 'honor', 'honour']));
     const journalIndex = cleanBibTeXString(getTagValue(tags, ['index', 'indexed', 'database', 'sourceindex', 'source_index']));
-    const quartile = parseQuartile(getTagValue(tags, ['quartile', 'jcr', 'jcrquartile', 'jcr_quartile']));
+    const quartileValue = cleanBibTeXString(getTagValue(tags, ['quartile', 'jcr', 'jcrquartile', 'jcr_quartile']));
+    const quartile = parseJournalQuartile(quartileValue);
+    const abs = parseAbsRating(cleanBibTeXString(getTagValue(tags, ['abs', 'absrating', 'abs_rating'])))
+      ?? parseAbsRating(quartileValue);
     const impactFactor = parseImpactFactor(getTagValue(tags, ['impactfactor', 'impact_factor', 'jif', 'if']));
 
     // Create publication object
@@ -100,12 +106,14 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       award,
       index: journalIndex,
       quartile,
+      abs,
       impactFactor,
+      googleScholarId: tags.scholar_id,
       selected,
       preview,
 
       // Store original BibTeX (excluding custom display fields)
-      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'description', 'keywords', 'code', 'pdf', 'pdfurl', 'pdf_url', 'fulltext', 'full_text', 'presentation', 'oralpresentation', 'oral_presentation', 'award', 'awards', 'honor', 'honour', 'index', 'indexed', 'database', 'sourceindex', 'source_index', 'quartile', 'jcr', 'jcrquartile', 'jcr_quartile', 'impactfactor', 'impact_factor', 'jif', 'if', 'publisher']),
+      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'description', 'keywords', 'code', 'pdf', 'pdfurl', 'pdf_url', 'fulltext', 'full_text', 'presentation', 'oralpresentation', 'oral_presentation', 'award', 'awards', 'honor', 'honour', 'index', 'indexed', 'database', 'sourceindex', 'source_index', 'quartile', 'jcr', 'jcrquartile', 'jcr_quartile', 'abs', 'absrating', 'abs_rating', 'impactfactor', 'impact_factor', 'jif', 'if', 'publisher', 'scholar_id']),
     };
 
     // Clean up undefined fields
@@ -131,6 +139,7 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
     // Sort by month descending (December to January)
     return monthB - monthA;
   });
+  return applyScholarMetrics(publications, getGoogleScholarSnapshot());
 }
 
 export function getHighlightNames(locale?: string): string[] {
@@ -242,17 +251,6 @@ export function parseAuthors(authorsStr: string, highlightNames: string[]): Arra
     .filter(author => author.name);
 }
 
-
-function parseQuartile(value?: string): 'Q1' | 'Q2' | 'Q3' | 'Q4' | undefined {
-  if (!value) return undefined;
-
-  const cleaned = cleanBibTeXString(value).toUpperCase().replace(/[^Q1-4]/g, '');
-  if (cleaned === 'Q1' || cleaned === 'Q2' || cleaned === 'Q3' || cleaned === 'Q4') {
-    return cleaned;
-  }
-
-  return undefined;
-}
 
 function parseImpactFactor(value?: string): number | undefined {
   if (!value) return undefined;

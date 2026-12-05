@@ -31,6 +31,9 @@ export interface SiteConfig {
     enable_likes: boolean;
     enable_one_page_mode?: boolean;
   };
+  research_stats?: {
+    google_scholar_citations?: number;
+  };
   navigation: Array<{
     title: string;
     type: 'section' | 'page' | 'link';

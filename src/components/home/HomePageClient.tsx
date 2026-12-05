@@ -2,6 +2,7 @@
 
 import Profile from '@/components/home/Profile';
 import About from '@/components/home/About';
+import ResearchStats from '@/components/home/ResearchStats';
 import SelectedPublications from '@/components/home/SelectedPublications';
 import News, { NewsItem } from '@/components/home/News';
 import PublicationsList from '@/components/publications/PublicationsList';
@@ -11,6 +12,7 @@ import type { SiteConfig } from '@/lib/config';
 import { Publication } from '@/types/publication';
 import { CardPageConfig, PublicationPageConfig, TextPageConfig } from '@/types/page';
 import { useLocaleStore } from '@/lib/stores/localeStore';
+import type { ResearchStatsData } from '@/lib/researchStats';
 
 interface SectionConfig {
   id: string;
@@ -37,6 +39,7 @@ export interface HomePageLocaleData {
   features: SiteConfig['features'];
   enableOnePageMode?: boolean;
   researchInterests?: string[];
+  researchStats: ResearchStatsData;
   pagesToShow: PageData[];
 }
 
@@ -73,11 +76,15 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                 switch (section.type) {
                   case 'markdown':
                     return (
-                      <About
-                        key={section.id}
-                        content={section.content || ''}
-                        title={section.title}
-                      />
+                      <div key={section.id} className="space-y-6">
+                        <About
+                          content={section.content || ''}
+                          title={section.title}
+                        />
+                        {section.id === 'about' && (
+                          <ResearchStats stats={data.researchStats} scholarUrl={data.social.google_scholar} />
+                        )}
+                      </div>
                     );
                   case 'publications':
                     return (

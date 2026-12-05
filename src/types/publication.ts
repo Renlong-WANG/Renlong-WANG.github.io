@@ -16,6 +16,9 @@ export type BibTeXInlineNode =
     children: BibTeXInlineNode[];
   };
 
+export type JournalQuartile = 'Q1' | 'Q2' | 'Q3' | 'Q4';
+export type AbsRating = '1' | '2' | '3' | '4' | '4*';
+
 export interface Publication {
   id: string;
   title: string;
@@ -41,9 +44,14 @@ export interface Publication {
   type: PublicationType;
   status: PublicationStatus;
   citations?: number;
+  googleScholarId?: string;
+  googleScholarUrl?: string;
+  googleScholarCitationsUrl?: string;
+  googleScholarUpdatedAt?: string;
   impactFactor?: number;
   index?: string;
-  quartile?: 'Q1' | 'Q2' | 'Q3' | 'Q4';
+  quartile?: JournalQuartile;
+  abs?: AbsRating;
   bibtex?: string;
   venue?: string;
   location?: string;

@@ -41,6 +41,7 @@ export interface CardItem {
     award?: string;
     index?: string;
     quartile?: string;
+    abs?: string | number;
     impactFactor?: number | string;
     impact_factor?: number | string;
     content?: string;

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
 import { CardPageConfig } from '@/types/page';
 import { slugifyText } from '@/lib/slugs';
+import PublicationVenue from '@/components/publications/PublicationVenue';
 
 interface CardPageProps {
     config: CardPageConfig;
@@ -71,29 +72,6 @@ const markdownComponents = {
         </code>
     ),
 };
-
-function formatVenueWithMetrics(item: CardPageConfig['items'][number]) {
-    if (!item.subtitle) return '';
-
-    const metrics: string[] = [];
-    const journalIndex = item.index?.trim();
-    const quartile = item.quartile?.trim();
-
-    if (journalIndex && quartile) {
-        metrics.push(`${journalIndex} JCR-${quartile}`);
-    } else if (quartile) {
-        metrics.push(`JCR-${quartile}`);
-    } else if (journalIndex) {
-        metrics.push(journalIndex);
-    }
-
-    const impactFactor = item.impactFactor ?? item.impact_factor;
-    if (impactFactor !== undefined && impactFactor !== '') {
-        metrics.push(`IF: ${impactFactor}`);
-    }
-
-    return metrics.length > 0 ? `${item.subtitle} (${metrics.join(', ')})` : item.subtitle;
-}
 
 export default function CardPage({
     config,
@@ -180,11 +158,13 @@ export default function CardPage({
                                     ))}
                                 </p>
                             )}
-                            {item.subtitle && (
-                                <p className={`${embedded ? "text-sm" : "text-base"} font-medium text-neutral-800 dark:text-neutral-600 mb-3`}>
-                                    {formatVenueWithMetrics(item)}
-                                </p>
-                            )}
+                            <PublicationVenue
+                                venue={item.subtitle}
+                                index={item.index}
+                                quartile={item.quartile}
+                                abs={item.abs}
+                                className={`${embedded ? "text-sm" : "text-base"} mb-3`}
+                            />
                             {item.presentation && (
                                 <p className={`${embedded ? "text-sm" : "text-base"} text-neutral-600 dark:text-neutral-500 mb-3 leading-relaxed`}>
                                     <span className="font-medium text-neutral-700 dark:text-neutral-300">Oral presentation:</span>{' '}
