@@ -20,6 +20,11 @@ linkedin = "https://www.linkedin.com/in/renlong-wang-0b41aa379"
 # Fallback when Google Scholar cannot be reached during the site build.
 google_scholar_citations = 133
 
+[visitor_map]
+# Public "d" value from the MapMyVisitors embed code for https://renlong-wang.github.io/.
+# Until configured, the homepage displays a local world map without visitor markers.
+widget_id = ""
+
 [features]
 enable_likes = false
 enable_one_page_mode = false

@@ -5,6 +5,7 @@ import About from '@/components/home/About';
 import ResearchStats from '@/components/home/ResearchStats';
 import SelectedPublications from '@/components/home/SelectedPublications';
 import News, { NewsItem } from '@/components/home/News';
+import VisitorMap from '@/components/home/VisitorMap';
 import PublicationsList from '@/components/publications/PublicationsList';
 import TextPage from '@/components/pages/TextPage';
 import CardPage from '@/components/pages/CardPage';
@@ -40,6 +41,7 @@ export interface HomePageLocaleData {
   enableOnePageMode?: boolean;
   researchInterests?: string[];
   researchStats: ResearchStatsData;
+  visitorMapId?: string;
   pagesToShow: PageData[];
 }
 
@@ -142,6 +144,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
               )}
             </section>
           ))}
+          <VisitorMap widgetId={data.visitorMapId} />
         </div>
       </div>
     </div>

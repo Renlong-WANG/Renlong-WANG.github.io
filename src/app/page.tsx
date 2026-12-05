@@ -155,6 +155,7 @@ function loadPageDataForLocale(locale: string | undefined, citations: number | n
     features: localeConfig.features,
     enableOnePageMode,
     researchInterests,
+    visitorMapId: localeConfig.visitor_map?.widget_id,
     researchStats: {
       ...getResearchStats(parseBibTeX(getBibtexContent('publications.bib', locale), locale), citations),
       citationsUpdatedAt: getGoogleScholarSnapshot()?.updatedAt,

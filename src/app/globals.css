@@ -245,3 +245,12 @@ body {
   /* Soften card borders in dark mode only */
   border-color: rgba(148, 163, 184, 0.24);
 }
+
+/* Keep the visitor widget inside the homepage column on narrow screens. */
+.visitor-map #mapmyvisitors-widget {
+  max-width: 100%;
+}
+
+.visitor-map .mapmyvisitors-map {
+  max-width: 100%;
+}

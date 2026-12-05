@@ -33,6 +33,9 @@ export interface SiteConfig {
   research_stats?: {
     google_scholar_citations?: number;
   };
+  visitor_map?: {
+    widget_id: string;
+  };
   navigation: Array<{
     title: string;
     type: 'section' | 'page' | 'link';
