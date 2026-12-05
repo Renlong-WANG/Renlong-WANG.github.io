@@ -5,7 +5,8 @@ title = "About"
 research_interests = [
   "Smart and Equitable Infrastructure Resilience",
   "Resilience Modeling and Optimization",
-  "Decision-Making under Uncertainty"
+  "Decision-Making under Uncertainty",
+  "Reliability Analysis"
 ]
 
 [[sections]]
