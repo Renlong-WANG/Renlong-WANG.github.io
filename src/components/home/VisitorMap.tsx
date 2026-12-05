@@ -16,13 +16,17 @@ export default function VisitorMap({ widgetId }: VisitorMapProps) {
     if (!container || !widgetId) return;
 
     // This public widget key must belong to this site, not the reference homepage.
-    // Official embed code (map.js?d=<widgetId>&cl=ffffff&w=a) plus t=tt,
-    // which shows all-time "Total Pageviews" instead of the last-30-days range.
+    // Minimal light style: light-grey land (cl), white background (co),
+    // site accent colours for older (cmo) and new (cmn) visitor dots,
+    // and t=n to hide the pageview count and date-range text.
     const params = new URLSearchParams({
       d: widgetId,
-      cl: 'ffffff',
+      cl: 'ebebeb',
       w: 'a',
-      t: 'tt',
+      t: 'n',
+      co: 'ffffff',
+      cmo: 'b8914d',
+      cmn: 'd4a562',
     });
     const script = document.createElement('script');
     script.id = 'mapmyvisitors';
