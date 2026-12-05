@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { parseAbsRating, parseJournalQuartile } from '@/lib/publicationMetrics';
 import { cn } from '@/lib/utils';
 
@@ -7,9 +8,11 @@ interface PublicationVenueProps {
     quartile?: string;
     abs?: string | number;
     className?: string;
+    /** Extra inline content rendered right after the index / JCR / ABS labels. */
+    trailing?: ReactNode;
 }
 
-export default function PublicationVenue({ venue, index, quartile, abs, className }: PublicationVenueProps) {
+export default function PublicationVenue({ venue, index, quartile, abs, className, trailing }: PublicationVenueProps) {
     if (!venue) return null;
 
     const jcrQuartile = parseJournalQuartile(quartile);
@@ -23,7 +26,7 @@ export default function PublicationVenue({ venue, index, quartile, abs, classNam
     return (
         <p className={cn('font-medium leading-relaxed text-neutral-800 dark:text-neutral-300', className)}>
             <span>{venue}</span>
-            {labels.length > 0 && (
+            {(labels.length > 0 || trailing) && (
                 <>
                     {' '}
                     <span className="inline-flex max-w-full flex-wrap gap-1.5 align-middle">
@@ -35,6 +38,7 @@ export default function PublicationVenue({ venue, index, quartile, abs, classNam
                                 {label}
                             </span>
                         ))}
+                        {trailing}
                     </span>
                 </>
             )}

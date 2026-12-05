@@ -262,6 +262,17 @@ export default function PublicationsList({ config, publications: initialPublicat
                                         quartile={pub.quartile}
                                         abs={pub.abs}
                                         className={`${embedded ? "text-sm" : "text-base"} mb-3`}
+                                        trailing={
+                                            <a
+                                                href={pub.googleScholarCitationsUrl || `https://scholar.google.com/scholar?q=${encodeURIComponent(`"${pub.title}"`)}`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                title={pub.citations === undefined ? messages.publications.notInScholarProfile : messages.publications.citationDetails}
+                                                className="inline-flex items-center whitespace-nowrap rounded border border-accent/20 bg-accent/10 px-2 py-0.5 text-xs font-medium leading-5 text-accent hover:bg-accent hover:text-white transition-colors"
+                                            >
+                                                {messages.publications.citedBy} {pub.citations?.toLocaleString('en-US') ?? '—'}
+                                            </a>
+                                        }
                                     />
 
                                     {pub.description && (
@@ -298,15 +309,6 @@ export default function PublicationsList({ config, publications: initialPublicat
                                     )}
 
                                     <div className="flex flex-wrap gap-2 mt-auto">
-                                        <a
-                                            href={pub.googleScholarCitationsUrl || `https://scholar.google.com/scholar?q=${encodeURIComponent(`"${pub.title}"`)}`}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            title={pub.citations === undefined ? messages.publications.notInScholarProfile : messages.publications.citationDetails}
-                                            className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-accent/10 text-accent hover:bg-accent hover:text-white transition-colors"
-                                        >
-                                            {messages.publications.citedBy} {pub.citations?.toLocaleString('en-US') ?? '—'}
-                                        </a>
                                         {pub.doi && (
                                             <a
                                                 href={`https://doi.org/${pub.doi}`}
