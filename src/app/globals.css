@@ -253,4 +253,7 @@ body {
 
 .visitor-map .mapmyvisitors-map {
   max-width: 100%;
+  height: auto !important;
+  aspect-ratio: 2.04;
+  background-size: 100% 100%;
 }

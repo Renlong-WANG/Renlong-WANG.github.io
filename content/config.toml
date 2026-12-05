@@ -22,8 +22,7 @@ google_scholar_citations = 133
 
 [visitor_map]
 # Public "d" value from the MapMyVisitors embed code for https://renlong-wang.github.io/.
-# Until configured, the homepage displays a local world map without visitor markers.
-widget_id = ""
+widget_id = "6K0ifuxhU7XfRWVd8e86PjVC2KLzwBbh_6VtVXw5cdo"
 
 [features]
 enable_likes = false
