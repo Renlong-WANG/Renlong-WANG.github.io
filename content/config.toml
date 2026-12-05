@@ -22,7 +22,8 @@ google_scholar_citations = 133
 
 [visitor_map]
 # Public "d" value from the MapMyVisitors embed code for https://renlong-wang.github.io/.
-widget_id = "6K0ifuxhU7XfRWVd8e86PjVC2KLzwBbh_6VtVXw5cdo"
+widget_id = "A14sfU1mQ29eKVjBuoPG6sP2CDJtNGaWlvKC81sqnrg"
+# Visitor statistics: https://mapmyvisitors.com/web/1c06e
 
 [features]
 enable_likes = false

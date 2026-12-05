@@ -16,14 +16,11 @@ export default function VisitorMap({ widgetId }: VisitorMapProps) {
     if (!container || !widgetId) return;
 
     // This public widget key must belong to this site, not the reference homepage.
+    // Matches the official embed code: map.js?d=<widgetId>&cl=ffffff&w=a
     const params = new URLSearchParams({
-      cl: 'ebebeb',
-      w: 'a',
-      t: 'tt',
       d: widgetId,
-      co: 'ffffff',
-      cmo: 'b8914d',
-      cmn: 'd4a562',
+      cl: 'ffffff',
+      w: 'a',
     });
     const script = document.createElement('script');
     script.id = 'mapmyvisitors';
