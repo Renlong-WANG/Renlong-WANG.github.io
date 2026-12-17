@@ -59,6 +59,11 @@ type = "page"
 target = "publications"
 href = "/publications"
 
+[[navigation]]
+title = "Presentations"
+type = "page"
+target = "presentations"
+href = "/presentations"
 
 [[navigation]]
 title = "Awards"

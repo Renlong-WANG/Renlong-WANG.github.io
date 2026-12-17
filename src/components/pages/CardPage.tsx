@@ -167,13 +167,13 @@ export default function CardPage({
                             />
                             {item.presentation && (
                                 <p className={`${embedded ? "text-sm" : "text-base"} text-neutral-600 dark:text-neutral-500 mb-3 leading-relaxed`}>
-                                    <span className="font-medium text-neutral-700 dark:text-neutral-300">Oral presentation:</span>{' '}
+                                    <span className="font-medium text-neutral-700 dark:text-neutral-600">Oral presentation:</span>{' '}
                                     {item.presentation}
                                 </p>
                             )}
                             {item.award && (
                                 <p className={`${embedded ? "text-sm" : "text-base"} text-neutral-600 dark:text-neutral-500 mb-3 leading-relaxed`}>
-                                    <span className="font-medium text-neutral-700 dark:text-neutral-300">Award:</span>{' '}
+                                    <span className="font-medium text-neutral-700 dark:text-neutral-600">Award:</span>{' '}
                                     {item.award}
                                 </p>
                             )}

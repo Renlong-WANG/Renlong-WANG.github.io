@@ -1,0 +1,40 @@
+type = "card"
+title = "Presentations"
+
+# Source: Conference Presentations in CV.tex (December 2026).
+# Keep entries in reverse chronological order and retain the CV's month-level dates.
+
+[[items]]
+title = "Preference Robust Ordinal Priority Approach with Preference Elicitation under Incomplete Information for Robust Multi-Attribute Decision-Making"
+subtitle = "Student Academic Forum, University of Chinese Academy of Sciences"
+date = "Dec. 2024"
+award = "Excellent Paper Award"
+
+[[items]]
+title = "Preference Robust Ordinal Priority Approach with Preference Elicitation under Incomplete Information for Multi-Attribute Robust Ranking and Selection"
+subtitle = "International Symposium on Emergency Management, Nanjing, China"
+date = "Nov. 2024"
+award = "Best Paper Award, First Prize"
+
+[[items]]
+title = "Generalized Ordinal Priority Approach with Small-Sample Incomplete Preference Learning for Multi-Attribute Decision-Making"
+subtitle = "Production and Operations Management Society (POMS) Summer School in China, Dalian, China"
+date = "Aug. 2024"
+award = "Excellent Paper Award"
+
+[[items]]
+title = "Dynamic Metanetwork-Based Risk Analysis Framework under Prospect Theory for Emergency Response Performance Assessment with Procedure Dependency and Organization Collaboration"
+subtitle = "International Symposium on Emergency Management, Wuhan, China"
+date = "Nov. 2023"
+award = "Best Paper Award, Third Prize"
+
+[[items]]
+title = "Partial Ordinal Priority Approach Considering Pareto Optimal Identification for Multi-Attribute Decision-Making"
+subtitle = "25th Annual Conference on Management Science in China, Wuhan, China"
+date = "Oct. 2023"
+
+[[items]]
+title = "Multi-Attribute Decision-Making for Improvisational Emergency Supplier Selection: Partial Ordinal Priority Approach"
+subtitle = "POMS Summer School in China, Dalian, China"
+date = "Aug. 2023"
+award = "Excellent Paper Award"

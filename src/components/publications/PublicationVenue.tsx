@@ -24,7 +24,7 @@ export default function PublicationVenue({ venue, index, quartile, abs, classNam
     ].filter(Boolean);
 
     return (
-        <p className={cn('font-medium leading-relaxed text-neutral-800 dark:text-neutral-300', className)}>
+        <p className={cn('font-medium leading-relaxed text-neutral-800 dark:text-neutral-600', className)}>
             <span>{venue}</span>
             {(labels.length > 0 || trailing) && (
                 <>
@@ -33,7 +33,7 @@ export default function PublicationVenue({ venue, index, quartile, abs, classNam
                         {labels.map((label) => (
                             <span
                                 key={label}
-                                className="whitespace-nowrap rounded border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-xs font-medium leading-5 text-neutral-600 dark:border-neutral-700 dark:bg-neutral-800/70 dark:text-neutral-300"
+                                className="whitespace-nowrap rounded border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-xs font-medium leading-5 text-neutral-600 dark:border-neutral-700 dark:bg-neutral-800/70 dark:text-neutral-600"
                             >
                                 {label}
                             </span>
