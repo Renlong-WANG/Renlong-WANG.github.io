@@ -257,3 +257,20 @@ body {
   aspect-ratio: 2.04;
   background-size: 100% 100%;
 }
+
+/* Research framework diagram: slow flow along the dashed feedback line. */
+@keyframes research-flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+.research-flow {
+  animation: research-flow 2.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .research-flow {
+    animation: none;
+  }
+}

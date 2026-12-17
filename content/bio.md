@@ -2,4 +2,6 @@ I am a first-year Ph.D. student in Civil Engineering at [Rice University](https:
 
 My research aims to develop innovative methods for smart and equitable infrastructure resilience. I am especially interested in advancing infrastructure resilience research from modeling analytics to predictive analytics, and ultimately to prescriptive analytics, integrating simulation, prediction, and decision-making within a unified framework. Focusing on interdependent infrastructure systems, I use multimodal situational awareness to update evolving states and reliability analysis to evaluate system performance. I then examine how these systems can be managed and restored when decisions are distributed across multiple stakeholders under uncertainty and resource constraints.
 
+<!-- research-framework -->
+
 A more detailed overview of my past and ongoing work is available on my [Research](/research) page.
