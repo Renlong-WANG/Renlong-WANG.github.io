@@ -89,44 +89,13 @@ export default function ResearchPage({ config, publications, draftsConfig }: Res
                                 </p>
                             </div>
 
-                            <div className="grid md:grid-cols-2 gap-8 mt-6">
-                                <div className="space-y-3">
-                                    <h3 className="text-sm font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-500">
-                                        Related Publications
-                                    </h3>
-                                    {relatedPublications.length > 0 ? (
-                                        <div className="space-y-3">
-                                            {relatedPublications.map((pub) => (
-                                                <Link
-                                                    key={pub.id}
-                                                    href={`/publications#${getPublicationAnchor(pub.id)}`}
-                                                    className="group flex items-start gap-3 rounded-md py-1.5 transition-colors hover:text-accent"
-                                                >
-                                                    <span className="mt-0.5 shrink-0 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-2 py-0.5 rounded">
-                                                        P{publicationNumbers.get(pub.id)}
-                                                    </span>
-                                                    <span className="space-y-1">
-                                                        <span className="block text-sm font-medium text-primary group-hover:text-accent leading-snug">
-                                                            <FormattedBibTeXText nodes={pub.titleNodes} fallback={pub.title} />
-                                                        </span>
-                                                        <span className="block text-xs text-neutral-500">
-                                                            {formatPublicationVenue(pub)} - {pub.year}
-                                                        </span>
-                                                    </span>
-                                                </Link>
-                                            ))}
-                                        </div>
-                                    ) : (
-                                        <EmptyState label="publications" />
-                                    )}
-                                </div>
-
+                            <div className="space-y-8 mt-6">
                                 <div className="space-y-3">
                                     <h3 className="text-sm font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-500">
                                         Related Drafts
                                     </h3>
                                     {relatedDrafts.length > 0 ? (
-                                        <div className="space-y-3">
+                                        <div className="grid gap-x-8 gap-y-3 md:grid-cols-2">
                                             {relatedDrafts.map((draft: CardItem) => (
                                                 <Link
                                                     key={draft.title}
@@ -151,6 +120,37 @@ export default function ResearchPage({ config, publications, draftsConfig }: Res
                                         </div>
                                     ) : (
                                         <EmptyState label="drafts" />
+                                    )}
+                                </div>
+
+                                <div className="space-y-3">
+                                    <h3 className="text-sm font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-500">
+                                        Related Publications
+                                    </h3>
+                                    {relatedPublications.length > 0 ? (
+                                        <div className="grid gap-x-8 gap-y-3 md:grid-cols-2">
+                                            {relatedPublications.map((pub) => (
+                                                <Link
+                                                    key={pub.id}
+                                                    href={`/publications#${getPublicationAnchor(pub.id)}`}
+                                                    className="group flex items-start gap-3 rounded-md py-1.5 transition-colors hover:text-accent"
+                                                >
+                                                    <span className="mt-0.5 shrink-0 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-2 py-0.5 rounded">
+                                                        P{publicationNumbers.get(pub.id)}
+                                                    </span>
+                                                    <span className="space-y-1">
+                                                        <span className="block text-sm font-medium text-primary group-hover:text-accent leading-snug">
+                                                            <FormattedBibTeXText nodes={pub.titleNodes} fallback={pub.title} />
+                                                        </span>
+                                                        <span className="block text-xs text-neutral-500">
+                                                            {formatPublicationVenue(pub)} - {pub.year}
+                                                        </span>
+                                                    </span>
+                                                </Link>
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <EmptyState label="publications" />
                                     )}
                                 </div>
                             </div>
