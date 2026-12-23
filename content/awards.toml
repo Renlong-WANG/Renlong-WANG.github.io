@@ -4,8 +4,9 @@ title = "Honors & Awards"
 [[items]]
 title = "Honors"
 content = """
+- CNKI Highly Cited Paper, 2025.12
 - National Scholarship for Postgraduates (Master), 2025.11
-- Excellent Prize for the President Scholarship of Chinese Academy of Sciences, 2025.04
+- Excellent Prize for the President Scholarship of Chinese Academy of Sciences, 2025
 - National Scholarship for Postgraduates (Master), 2024.11
 - Merit Student of University of Chinese Academy of Sciences, 2024.07
 - Distinguished Graduates in Civil Engineering from Jiangsu Universities and Colleges, 2023.06
@@ -24,10 +25,10 @@ content = """
 [[items]]
 title = "Competition Awards"
 content = """
-- Outstanding Winner Prize of American Undergraduate Mathematical Contest in Modeling, 2022.05
+- Outstanding Winner, Interdisciplinary Contest in Modeling (ICM), 2022.05
     - Highest award for the undergraduate mathematical contest in modeling in America; Top 0.16% among 27,205 teams
-- SIAM Award of American Undergraduate Mathematical Contest in Modeling, 2022.05
+- SIAM Award, Interdisciplinary Contest in Modeling (ICM), 2022.05
     - Six teams worldwide designated by The Society for Industrial and Applied Mathematics (SIAM)
-- First Prize of Contemporary Undergraduate Mathematical Contest in Modeling, 2021.10
+- First Prize, China Undergraduate Mathematical Contest in Modeling, 2021.11
     - Highest award for the undergraduate mathematical contest in modeling in China; Top 0.65% among 45,075 teams
 """
