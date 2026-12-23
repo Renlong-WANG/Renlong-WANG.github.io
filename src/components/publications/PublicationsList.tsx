@@ -240,6 +240,7 @@ export default function PublicationsList({ config, publications: initialPublicat
                                             </span>
                                             <span className="whitespace-nowrap text-sm text-neutral-500 font-medium bg-neutral-100 dark:bg-neutral-800 px-2 py-1 rounded">
                                                 {pub.year}
+                                                {pub.status === 'accepted' && ' · Accepted'}
                                             </span>
                                         </div>
                                     </div>

@@ -3,14 +3,6 @@ title = "Drafts"
 description = "Working papers and manuscripts currently under review." 
 
 [[items]]
-title = "Assessing and Optimizing Operational Data Governance Capacity in Port Logistics: A Collaboration-Based Meta-Network Approach"
-subtitle = "Engineering Management Journal"
-date = "Minor Revision"
-author = "Wang, Renlong* and Wang, Endong"
-content = "Develops a collaboration-based meta-network approach to assess port logistics data governance capacity and optimize stakeholder data configurations for collaborative improvement."
-tags = ["Complex System Modeling & Analysis", "Port Logistics Data Governance", "Collaboration-Based Metanetwork"]
-
-[[items]]
 title = "Consensus Resilience Planning for Multi-Agency Restoration of Interdependent Infrastructure Systems"
 subtitle = "Reliability Engineering & System Safety"
 date = "Major Revision"

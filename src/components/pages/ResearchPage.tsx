@@ -144,6 +144,7 @@ export default function ResearchPage({ config, publications, draftsConfig }: Res
                                                         </span>
                                                         <span className="block text-xs text-neutral-500">
                                                             {formatPublicationVenue(pub)} - {pub.year}
+                                                            {pub.status === 'accepted' && ' · Accepted'}
                                                         </span>
                                                     </span>
                                                 </Link>

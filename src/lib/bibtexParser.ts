@@ -85,7 +85,7 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       year,
       month: monthMapping[tags.month?.toLowerCase()] ? String(month) : tags.month,
       type,
-      status: 'published',
+      status: tags.status?.trim().toLowerCase() === 'accepted' ? 'accepted' : 'published',
       tags: keywords,
       keywords,
       researchArea: detectResearchArea(tags.title, keywords),
@@ -113,7 +113,7 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       preview,
 
       // Store original BibTeX (excluding custom display fields)
-      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'description', 'keywords', 'code', 'pdf', 'pdfurl', 'pdf_url', 'fulltext', 'full_text', 'presentation', 'oralpresentation', 'oral_presentation', 'award', 'awards', 'honor', 'honour', 'index', 'indexed', 'database', 'sourceindex', 'source_index', 'quartile', 'jcr', 'jcrquartile', 'jcr_quartile', 'abs', 'absrating', 'abs_rating', 'impactfactor', 'impact_factor', 'jif', 'if', 'publisher', 'scholar_id']),
+      bibtex: reconstructBibTeX(entry, ['status', 'selected', 'preview', 'description', 'keywords', 'code', 'pdf', 'pdfurl', 'pdf_url', 'fulltext', 'full_text', 'presentation', 'oralpresentation', 'oral_presentation', 'award', 'awards', 'honor', 'honour', 'index', 'indexed', 'database', 'sourceindex', 'source_index', 'quartile', 'jcr', 'jcrquartile', 'jcr_quartile', 'abs', 'absrating', 'abs_rating', 'impactfactor', 'impact_factor', 'jif', 'if', 'publisher', 'scholar_id']),
     };
 
     // Clean up undefined fields
